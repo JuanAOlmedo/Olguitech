@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_02_27_165419) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_213821) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -112,6 +112,9 @@ ActiveRecord::Schema[8.0].define(version: 2025_02_27_165419) do
     t.datetime "updated_at", null: false
     t.text "content"
     t.integer "user_id"
+    t.string "confirmation_token"
+    t.datetime "confirmed_at"
+    t.index ["confirmation_token"], name: "index_messages_on_confirmation_token", unique: true
   end
 
   create_table "newsletters", force: :cascade do |t|
@@ -194,9 +197,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_02_27_165419) do
     t.string "name"
     t.string "company"
     t.string "phone"
-    t.string "confirmation_token"
-    t.datetime "confirmed_at", precision: nil
-    t.datetime "confirmation_sent_at", precision: nil
     t.boolean "newsletter"
     t.string "locale"
     t.string "newsletter_token"

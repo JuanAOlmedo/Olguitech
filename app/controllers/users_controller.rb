@@ -66,18 +66,6 @@ class UsersController < ApplicationController
         end
     end
 
-    # Confirm user if they provide a valid confirmation_token
-    # PATCH /users/confirmation/:confirmation_token
-    def confirmation
-        @user = User.find_by confirmation_token: params[:confirmation_token]
-
-        if @user&.confirm
-            redirect_to root_path, notice: t('confirmed')
-        else
-            redirect_to root_path, alert: t('link_broken')
-        end
-    end
-
     # Find or create an user based on their email, subscribe them to newsletters
     # and update their locale
     # POST /users/subscribe

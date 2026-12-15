@@ -9,9 +9,25 @@ class Message < ApplicationRecord
         without: LINK_PATTERN
     }, length: { maximum: 2000 }
 
-    # Add some time to allow users to fill their information
+    has_secure_token :confirmation_token
+
+    # Mandar un mail tanto al usuario como al administrador sobre el nuevo mensaje
     def send_mail
-        MessageMailer.user_mail(user, self).deliver_later wait: 10.minutes
-        MessageMailer.admin_mail(user, self).deliver_later wait: 3.minutes
+        MessageMailer.user_mail(user, self).deliver_now
+        MessageMailer.admin_mail(user, self).deliver_now
+    end
+
+    def confirm
+        return if confirmed?
+
+        self.confirmed_at = Time.now
+
+        return if id.nil?
+
+        save
+    end
+
+    def confirmed?
+        !!confirmed_at
     end
 end

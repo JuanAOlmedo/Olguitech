@@ -6,6 +6,10 @@
     <% @messages.each do |message| %>
         <div class="big-card">
             <p> <strong> Fecha: </strong> <%= message.created_at.to_formatted_s(:long) %> </p>
+            <p>
+              <strong> Confirmado: </strong>
+              <%= message.confirmed? ? "Sí. Al usuario le llegó un correo pidiendo que confirme su mensaje y lo hizo. Se puede confiar que el mensaje es suyo." : "No. Al usuario le llegó un correo pidiendo que confirme su mensaje y no lo hizo. No se puede confiar que el mensaje sea suyo." %>
+            </p>
             <p> <strong> Mensaje: </strong> <%= message.content %> </p>
         </div>
     <% end %>

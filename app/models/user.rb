@@ -23,23 +23,8 @@ class User < ApplicationRecord
 
     has_secure_token :edit_token
     has_secure_token :newsletter_token
-    has_secure_token :confirmation_token
 
     has_many :messages, dependent: :destroy
-
-    def confirm
-        return if confirmed?
-
-        self.confirmed_at = Time.now
-
-        return if id.nil?
-
-        save
-    end
-
-    def confirmed?
-        !!confirmed_at
-    end
 
     # Suscribe a la newsletter y manda un mail si correponde
     # El usuario podría no existir en la base de datos todavía

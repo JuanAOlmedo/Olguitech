@@ -6,14 +6,18 @@ es:
             subject: Recibimos su mensaje — Olguitech
             body_html: >
                 Hola %{name}, <br> <br>
-                Gracias por contactarte con Olguitech. Recibimos su mensaje y nuestro equipo ya está trabajando en dar una respuesta. <br> <br>
+                Gracias por contactarte con Olguitech. Recibimos tu mensaje y nuestro equipo ya está trabajando para responderte. <br> <br>
+
+                Si realizaste esta acción te pedimos que confirmes que fuiste tú desde <a href="%{confirmation_link}">Confirmar mensaje</a>,
+                esto nos ayuda a procesar mensajes de forma segura.
+                Además, podés llenar datos extra de contacto desde <a href="%{edit_link}">Editar datos</a>.
+                Si no fuiste tú, podés borrar tus datos desde ese mismo link. <br> <br>
+
                 El mensaje envíado fue: <br>
                 %{message} <br> <br>
-                Nos pondremos en contacto lo antes posible.
-            confirmation_html: >
-                Mientras tanto, por favor confirme su email. Esto nos ayuda a priorizar consultas y a procesarlas de forma segura. <a href="%{link}">Confirmar Email</a>
-            edit_html: >
-                Para cambiar datos de contacto, acceder a <a href="%{link}">Editar cuenta</a>. <br> <br>
+
+                Nos pondremos en contacto lo antes posible. <br> <br>
+
                 Saludos, <br>
                 El equipo de Olguitech <br>
             body: |
@@ -21,15 +25,12 @@ es:
 
                 Gracias por contactarse con Olguitech. Recibimos su mensaje y nuestro equipo ya está trabajando en dar una respuesta.
 
+                Si realizaste esta acción te pedimos que confirmes que fuiste tú desde %{confirmation_link}, esto nos ayuda a procesar mensajes de forma segura. Además, podés llenar datos extra de contacto desde %{edit_link}. Si no fuiste tú, podés borrar tus datos desde ese mismo link.
+
                 El mensaje enviado fue:
                 %{message}
 
                 Nos pondremos en contacto lo antes posible.
-            confirmation: |
-                Mientras tanto, por favor confirme su email. Esto nos ayuda a priorizar consultas y a procesarlas de forma segura.
-                Confirmar email: %{link}
-            edit: |
-                Para cambiar datos de contacto, acceder a %{link}
 
                 Saludos,
                 El equipo de Olguitech
@@ -38,9 +39,6 @@ es:
             html: >
                 Hola %{name}, <br> <br>
                 Gracias por suscribirse a las novedades de Olguitech. <br> <br>
-            confirmation_html: >
-                Antes de comenzar, le pedimos que confirme su cuenta para asegurarnos de que su suscripción llegue correctamente. <br>
-                <a href="%{confirmation}">Confirmar</a> <br> <br>
             end_html: >
                 Si desea completar o actualizar sus datos de contacto, puede hacerlo en cualquier momento.
                 <a href="%{edit}">Agregar mis datos</a> <br> <br>
@@ -52,9 +50,6 @@ es:
                 Hola %{name},
 
                 Gracias por suscribirse a las novedades de Olguitech.
-            confirmation: |
-                Antes de comenzar, le pedimos que confirme su cuenta para asegurarnos de que su suscripción llegue correctamente:
-                %{confirmation}
             end: |
                 Si desea completar o actualizar sus datos de contacto, puede hacerlo en cualquier momento desde:
                 %{edit}

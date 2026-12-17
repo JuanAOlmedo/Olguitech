@@ -24,9 +24,21 @@ class MessagesController < ApplicationController
         elsif check_recaptcha(@user) && @user.save
             increment_contact_count
 
-            redirect_user
+            redirect_to root_path, notice: I18n.t('contact.sent')
         else
             render 'main/contacto', status: :unprocessable_entity
+        end
+    end
+
+    # Confirmar mensaje si se provee un token de confirmación válido
+    # PATCH /messages/confirmation/:confirmation_token
+    def confirmation
+        @message = Message.find_by confirmation_token: params[:confirmation_token]
+
+        if @message&.confirm
+            redirect_to root_path, notice: t('confirmed')
+        else
+            redirect_to root_path, alert: t('link_broken')
         end
     end
 
@@ -48,16 +60,5 @@ class MessagesController < ApplicationController
         user.locale = I18n.locale
 
         user
-    end
-
-    # Redirige al usuario. Cuando al usuario le falta información por completar, se va a la
-    # página de editar usuario para que la pueda llenar.
-    def redirect_user
-        if @user.name && @user.phone && @user.company
-            redirect_to root_path, notice: I18n.t('contact.sent')
-        else
-            redirect_to edit_user_path(@user, edit_token: @user.edit_token, contact: true),
-                        notice: I18n.t('contact.first_time')
-        end
     end
 end

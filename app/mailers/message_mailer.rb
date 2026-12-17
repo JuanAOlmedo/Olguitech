@@ -3,13 +3,12 @@
 class MessageMailer < ApplicationMailer
     def user_mail(user, message)
         user.regenerate_edit_token if user.edit_token.nil?
-        user.regenerate_confirmation_token if user.confirmation_token.nil?
+        message.regenerate_confirmation_token if message.confirmation_token.nil?
 
-        @name = user.name.empty? ? user.email : user.name
+        @name = user.name.nil? || user.name.empty? ? user.email : user.name
         @message = message.content
-        @confirmed = user.confirmed?
         @edit_link = edit_user_url user, edit_token: user.edit_token
-        @confirmation_link = confirm_users_url confirmation_token: user.confirmation_token
+        @confirmation_link = confirm_message_url confirmation_token: message.confirmation_token
 
         I18n.with_locale(user.locale) do
             mail to: user.email, subject: I18n.t('mail.contact.subject')

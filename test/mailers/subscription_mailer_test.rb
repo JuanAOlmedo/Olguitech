@@ -18,7 +18,6 @@ class SubscriptionMailerTest < ActionMailer::TestCase
 
         assert_equal 'Suscripción a novedades de Olguitech', mail.subject
         assert_equal [@user.email], mail.to
-        assert_match 'Confirmar', mail.body.encoded
         assert_equal [ENV['EMAIL_USERNAME']], mail.from
     end
 
@@ -33,7 +32,6 @@ class SubscriptionMailerTest < ActionMailer::TestCase
 
         assert_equal 'Olguitech newsletter subscription', mail.subject
         assert_equal [@user.email], mail.to
-        assert_match 'Confirm', mail.body.encoded
         assert_equal [ENV['EMAIL_USERNAME']], mail.from
     end
 end

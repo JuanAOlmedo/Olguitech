@@ -13,11 +13,12 @@ Rails.application.routes.draw do
         resources :users do
             delete '/:edit_token', to: 'users#destroy', on: :member
             get '/edit/:edit_token', to: 'users#edit', on: :member, as: :edit
-            get '/confirmation/:confirmation_token', to: 'users#confirmation', on: :collection, as: :confirm
             post '/unsubscribe/:newsletter_token', to: 'users#unsubscribe', on: :collection
             get '/unsubscribe/:newsletter_token', to: 'users#unsubscribe', on: :collection, as: :unsubscribe
             post '/subscribe', to: 'users#subscribe', on: :collection, as: :subscribe
         end
+
+        get '/messages/confirmation/:confirmation_token', to: 'messages#confirmation', as: :confirm_message
 
         devise_for :admins, controllers: { registrations: 'admins/registrations', sessions: 'admins/sessions' }
         scope 'dashboard' do

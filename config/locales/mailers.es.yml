@@ -39,9 +39,6 @@ es:
             html: >
                 Hola %{name}, <br> <br>
                 Gracias por suscribirse a las novedades de Olguitech. <br> <br>
-            confirmation_html: >
-                Antes de comenzar, le pedimos que confirme su cuenta para asegurarnos de que su suscripción llegue correctamente. <br>
-                <a href="%{confirmation}">Confirmar</a> <br> <br>
             end_html: >
                 Si desea completar o actualizar sus datos de contacto, puede hacerlo en cualquier momento.
                 <a href="%{edit}">Agregar mis datos</a> <br> <br>
@@ -53,9 +50,6 @@ es:
                 Hola %{name},
 
                 Gracias por suscribirse a las novedades de Olguitech.
-            confirmation: |
-                Antes de comenzar, le pedimos que confirme su cuenta para asegurarnos de que su suscripción llegue correctamente:
-                %{confirmation}
             end: |
                 Si desea completar o actualizar sus datos de contacto, puede hacerlo en cualquier momento desde:
                 %{edit}

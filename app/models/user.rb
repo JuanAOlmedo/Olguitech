@@ -23,7 +23,6 @@ class User < ApplicationRecord
 
     has_secure_token :edit_token
     has_secure_token :newsletter_token
-    has_secure_token :confirmation_token
 
     has_many :messages, dependent: :destroy
 

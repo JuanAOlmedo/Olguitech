@@ -37,9 +37,6 @@ en:
             html: >
                 Hi %{name}, <br> <br>
                 Thank you for subscribing to Olguitech's newsletter. <br> <br>
-            confirmation_html: >
-                Before we get started, please confirm your account to make sure your subscription goes through correctly. <br>
-                <a href="%{confirmation}">Confirm account</a> <br> <br>
             end_html: >
                 If you'd like to complete or update your contact details, you can do so at any time.
                 <a href="%{edit}">Update my details</a> <br> <br>
@@ -50,9 +47,6 @@ en:
                 Hi %{name},
 
                 Thank you for subscribing to Olguitech's newsletter.
-            confirmation: |
-                Before we get started, please confirm your account to make sure your subscription goes through correctly:
-                %{confirmation}
             end: |
                 If you'd like to complete or update your contact details, you can do so at any time:
                 %{edit}

@@ -46,8 +46,7 @@ class UsersController < ApplicationController
 
     # POST /users/
     def create
-        @user = User.new user_params.except(:auto_confirm)
-        @user.confirm if user_params[:auto_confirm] == '1'
+        @user = User.new user_params
 
         if @user.save
             redirect_to "/#{I18n.locale}/dashboard/users"
@@ -124,9 +123,7 @@ class UsersController < ApplicationController
                                      :phone,
                                      :company,
                                      :newsletter,
-                                     :locale,
-                                     :edit_token,
-                                     :auto_confirm
+                                     :locale
     end
 
     def subscribe_user_params

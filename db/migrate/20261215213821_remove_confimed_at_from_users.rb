@@ -15,7 +15,7 @@ class RemoveConfimedAtFromUsers < ActiveRecord::Migration[8.1]
 
   def down
     add_column :users, :confirmed_at, :datetime
-    add_column :users, :confirmation_token
-    add_column :users, :confirmation_sent_at
+    add_column :users, :confirmation_token, :string
+    add_column :users, :confirmation_sent_at, :datetime
   end
 end

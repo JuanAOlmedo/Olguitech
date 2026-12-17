@@ -1,4 +1,4 @@
-<tr class="user-row" data-user-index-target="row">
+<tr class="user-row" data-user-index-target="row" data-confirmed="<%= user.messages.any?(&:confirmed?) ? 'true' : 'false' %>">
     <td>
         <div class="user-email">
             <%= mail_to user.email, class: 'link' %>

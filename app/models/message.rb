@@ -21,7 +21,7 @@ class Message < ApplicationRecord
     end
 
     def confirm
-        return if confirmed?
+        return true if confirmed?
 
         self.confirmed_at = Time.now
 

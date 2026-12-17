@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+# Guarda mensajes de contacto de usuarios.
+# Los mensajes pueden ser confirmados mediante un link que le llega
+# al mail a los usuarios.
 class Message < ApplicationRecord
     LINK_PATTERN = %r/https?:\/\/|www\.|ftps?:\/\/|\.[a-z]{2,}\/|[a-z]+\.com/i
 
@@ -13,8 +16,8 @@ class Message < ApplicationRecord
 
     # Mandar un mail tanto al usuario como al administrador sobre el nuevo mensaje
     def send_mail
-        MessageMailer.user_mail(user, self).deliver_now
-        MessageMailer.admin_mail(user, self).deliver_now
+        MessageMailer.user_mail(user, self).deliver_later
+        MessageMailer.admin_mail(user, self).deliver_later
     end
 
     def confirm

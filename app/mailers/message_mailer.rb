@@ -5,7 +5,7 @@ class MessageMailer < ApplicationMailer
         user.regenerate_edit_token if user.edit_token.nil?
         message.regenerate_confirmation_token if message.confirmation_token.nil?
 
-        @name = user.name.empty? ? user.email : user.name
+        @name = user.name.nil? || user.name.empty? ? user.email : user.name
         @message = message.content
         @edit_link = edit_user_url user, edit_token: user.edit_token
         @confirmation_link = confirm_message_url confirmation_token: message.confirmation_token

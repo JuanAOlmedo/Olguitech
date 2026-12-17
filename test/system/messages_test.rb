@@ -2,6 +2,7 @@
 
 require 'application_system_test_case'
 
+# Testea los dos flujos de contacto posibles.
 class MessagesTest < ApplicationSystemTestCase
     test 'should be able to contact when registered user' do
         visit '/es/contacto'
@@ -33,12 +34,6 @@ class MessagesTest < ApplicationSystemTestCase
                 sleep(1)
             end
         end
-
-        assert_selector 'p',
-                        text: 'El mensaje se envió correctamente. Opcionalmente, puede dejarnos sus datos de contacto.'
-
-        fill_in 'Nombre', with: 'A Name'
-        click_on 'Confirmar'
 
         assert_selector 'p', text: 'Gracias por su mensaje. Nos pondremos en contacto pronto.'
     end

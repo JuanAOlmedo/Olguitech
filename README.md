@@ -5,4 +5,4 @@ Repositorio para [olguitech.com](https://olguitech.com). Permite publicar artíc
 
 La app usa Ruby on Rails en el backend y Hotwire (Stimulus y Turbo) en el frontend. Usa CSS personalizado, con elementos tomados de Bulma y Bootstrap y con íconos de Tabler Icons.
 
-Para correr la app en desarrollo, basta con instalar el bundle con `bundle install` y ejecutar `rails server`. Se pueden ejecutar los tests con `rails test`, o `rails test:all` para incluir tests de sistema.
+Para correr la app en desarrollo, basta con instalar el bundle con `bundle install` y ejecutar `rails server`. Se pueden ejecutar los tests con `rails test`, o `rails test:all` para incluir tests de sistema. Para probar a enviar correos desde la aplicación, usar [mailcatcher](https://mailcatcher.me/).

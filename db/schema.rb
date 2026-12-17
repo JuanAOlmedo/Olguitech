@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_213821) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_220232) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -148,7 +148,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_213821) do
     t.integer "views", default: 0
     t.string "slug"
     t.integer "status"
-    t.boolean "newsletter_sent"
     t.index ["slug"], name: "index_products_on_slug", unique: true
   end
 
@@ -163,7 +162,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_213821) do
     t.integer "views", default: 0
     t.string "slug"
     t.integer "status"
-    t.boolean "newsletter_sent"
     t.index ["slug"], name: "index_projects_on_slug", unique: true
   end
 
@@ -179,7 +177,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_213821) do
     t.integer "views", default: 0
     t.string "slug"
     t.integer "status"
-    t.boolean "newsletter_sent"
     t.index ["slug"], name: "index_solutions_on_slug", unique: true
   end
 

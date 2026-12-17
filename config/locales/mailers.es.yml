@@ -59,16 +59,3 @@ es:
 
                 Saludos,
                 El equipo de Olguitech
-        articles:
-            subject:
-                new1: Nueva
-                new2: Nuevo
-                from: de
-            html: >
-                <h1> Hola, %{name} </h1>
-                <p> Nos contactamos para informarte que hemos subido un nuevo artículo, %{link} a nuestra página </p>
-            txt: |
-                Hola, %{name}
-                =============================================
-
-                Nos contactamos para informarte que hemos subido un nuevo artículo, %{link} a nuestra página

@@ -2,8 +2,6 @@
 
 class Product < ApplicationRecord
     include Getters
-    include Mailable
-
     extend FriendlyId
 
     friendly_id :title, use: :slugged
@@ -27,10 +25,6 @@ class Product < ApplicationRecord
 
     has_many :category_categorizables, as: :categorizable, dependent: :destroy
     has_many :categories, through: :category_categorizables, as: :categorizable
-
-    # Send mail after the product has been created or edited as published
-    # and if no mail has been sent before
-    after_save_commit :send_mail, if: :published?, unless: :newsletter_sent
 
     # Expirar el caché de main cuando se actualiza algún producto
     after_commit :expire_main_cache

@@ -3,6 +3,10 @@
 require 'test_helper'
 
 class ContactoIntegrationTest < ActionDispatch::IntegrationTest
+    setup do
+        Rails.cache.clear
+    end
+
     teardown do
         Rails.cache.clear
     end
